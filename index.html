@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Página Web Sencilla</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🧢 Crispeta</h1>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio" onclick="cerrarMenu()">Inicio</a></li>
+                <li><a href="#tienda" onclick="cerrarMenu()">Tienda</a></li>
+                <li><a href="#sobre" onclick="cerrarMenu()">Sobre</a></li>
+                <li><a href="#contacto" onclick="cerrarMenu()">Contacto</a></li>
+                <li><a href="#carrito" class="cart-link" onclick="abrirCarrito(event); cerrarMenu()">🛒 Carrito (<span id="cart-badge">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="hero-shop">
+            <div class="shop-image">🏪👕👔</div>
+        </div>
+        <div class="hero-content">
+            <h2>Bienvenido a Crispeta</h2>
+            <p>Tu tienda online de gorras y ropa de moda</p>
+            <button class="btn" onclick="mostrarMensaje()">Explorar Tienda</button>
+        </div>
+    </section>
+
+    <section id="tienda" class="store">
+        <div class="container">
+            <h2>🧢 Tienda de Gorras</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🧢</div>
+                    <h3>Gorra Clásica Negra</h3>
+                    <p class="description">Gorra deportiva negra con cierre ajustable</p>
+                    <p class="price">$24.99</p>
+                    <button class="btn btn-add" onclick="agregarCarrito('Gorra Clásica Negra', 24.99)">Agregar al Carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🟢</div>
+                    <h3>Gorra Verde Lima</h3>
+                    <p class="description">Gorra verde brillante con estilo moderno</p>
+                    <p class="price">$26.99</p>
+                    <button class="btn btn-add" onclick="agregarCarrito('Gorra Verde Lima', 26.99)">Agregar al Carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">⚪</div>
+                    <h3>Gorra Blanca Premium</h3>
+                    <p class="description">Gorra blanca de algodón 100% de alta calidad</p>
+                    <p class="price">$29.99</p>
+                    <button class="btn btn-add" onclick="agregarCarrito('Gorra Blanca Premium', 29.99)">Agregar al Carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🔴</div>
+                    <h3>Gorra Roja Deportiva</h3>
+                    <p class="description">Gorra roja con tecnología anti-sudor</p>
+                    <p class="price">$27.99</p>
+                    <button class="btn btn-add" onclick="agregarCarrito('Gorra Roja Deportiva', 27.99)">Agregar al Carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🔵</div>
+                    <h3>Gorra Azul Marino</h3>
+                    <p class="description">Gorra azul marino elegante y versátil</p>
+                    <p class="price">$25.99</p>
+                    <button class="btn btn-add" onclick="agregarCarrito('Gorra Azul Marino', 25.99)">Agregar al Carrito</button>
+                </div>
+            </div>
+            <div class="cart-info">
+                <p>Artículos en carrito: <span id="cart-count">0</span> | Total: $<span id="cart-total">0.00</span></p>
+                <button class="btn" onclick="abrirCarrito(event)" style="margin-top: 1rem; width: 100%;">Ver Carrito 🛒</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="about">
+        <div class="container">
+            <h2>Sobre Crispeta</h2>
+            <p>Crispeta es tu tienda online de gorras y ropa de moda. Ofrecemos productos de alta calidad con excelentes precios.</p>
+            <ul>
+                <li>Productos de calidad premium</li>
+                <li>Envíos rápidos y seguros</li>
+                <li>Atención al cliente excepcional</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2>Contáctame</h2>
+            <form onsubmit="enviarFormulario(event)">
+                <input type="text" placeholder="Tu nombre" required>
+                <input type="email" placeholder="Tu correo" required>
+                <textarea placeholder="Tu mensaje" rows="5" required></textarea>
+                <button type="submit" class="btn">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Crispeta. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Modal del Carrito -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarCarrito()">&times;</span>
+            <h2>🛒 Tu Carrito de Compras</h2>
+            <div id="cart-items" class="cart-items-list">
+                <p class="empty-cart">Tu carrito está vacío</p>
+            </div>
+            <div class="cart-summary">
+                <h3>Total: $<span id="modal-total">0.00</span></h3>
+                <button class="btn btn-checkout" onclick="procederPago()">Proceder al Pago</button>
+                <button class="btn btn-continue" onclick="cerrarCarrito()">Continuar Comprando</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
